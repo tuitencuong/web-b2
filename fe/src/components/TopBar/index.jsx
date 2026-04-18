@@ -27,6 +27,14 @@ function TopBar () {
         return { view: "user", userId: usersMatch.params.userId };
       }
 
+      const commentsMatch = matchPath(
+        { path: "/comments/:userId" },
+        location.pathname
+      );
+      if (commentsMatch?.params?.userId) {
+        return { view: "comments", userId: commentsMatch.params.userId };
+      }
+
       const photosMatch = matchPath(
         { path: "/photos/:userId/:photoId?" },
         location.pathname
@@ -70,6 +78,9 @@ function TopBar () {
     const contextLabel = (() => {
       if (routeInfo.view === "users") return "Users";
       if (routeInfo.view === "user") return userName || "User";
+      if (routeInfo.view === "comments") {
+        return userName ? `Comments of ${userName}` : "Comments";
+      }
       if (routeInfo.view === "photos") {
         return userName ? `Photos of ${userName}` : "Photos";
       }

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
+  Box,
+  Chip,
   Divider,
   List,
   ListItem,
@@ -22,7 +24,7 @@ function UserList () {
 
     useEffect(() => {
       let ignore = false;
-      fetchModel("/user/list")
+      fetchModel("/user/listWithCounts")
         .then((data) => {
           if (ignore) return;
           setUsers(Array.isArray(data) ? data : []);
@@ -59,10 +61,38 @@ function UserList () {
         <List component="nav">
           {users.map((item) => (
             <React.Fragment key={item._id}>
-              <ListItem disablePadding>
-                <ListItemButton component={Link} to={`/users/${item._id}`}>
+              <ListItem disablePadding sx={{ display: "flex", alignItems: "center" }}>
+                <ListItemButton component={Link} to={`/users/${item._id}`} sx={{ flex: 1 }}>
                   <ListItemText primary={`${item.first_name} ${item.last_name}`} />
                 </ListItemButton>
+                <Box sx={{ display: "flex", gap: 1, pr: 1 }}>
+                  <Chip
+                    size="small"
+                    label={item.photo_count ?? 0}
+                    title="Photos count"
+                    sx={{
+                      minWidth: 36,
+                      fontWeight: 700,
+                      color: "#fff",
+                      bgcolor: "#2e7d32",
+                    }}
+                  />
+                  <Chip
+                    size="small"
+                    clickable
+                    component={Link}
+                    to={`/comments/${item._id}`}
+                    label={item.comment_count ?? 0}
+                    title="Comments authored"
+                    sx={{
+                      minWidth: 36,
+                      fontWeight: 700,
+                      color: "#fff",
+                      bgcolor: "#c62828",
+                      textDecoration: "none",
+                    }}
+                  />
+                </Box>
               </ListItem>
               <Divider />
             </React.Fragment>

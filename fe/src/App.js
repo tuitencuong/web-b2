@@ -7,6 +7,7 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-d
 import TopBar from "./components/TopBar";
 import UserDetail from "./components/UserDetail";
 import UserList from "./components/UserList";
+import UserComments from "./components/UserComments";
 import UserPhotos from "./components/UserPhotos";
 import { AppContext } from "./context/AppContext";
 
@@ -36,6 +37,7 @@ const App = (props) => {
                   <Routes>
                     <Route path="/" element={<Navigate to="/users" replace />} />
                     <Route path="/users/:userId" element={<UserDetail />} />
+                    <Route path="/comments/:userId" element={<UserComments />} />
                     <Route
                       path="/photos/:userId/:photoId?"
                       element={<UserPhotos />}
